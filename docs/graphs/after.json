@@ -1,0 +1,387 @@
+{
+  "modules": {
+    "app": [
+      "data",
+      "domain"
+    ],
+    "domain": [],
+    "data": [
+      "domain"
+    ]
+  },
+  "importLines": 118,
+  "imports": {
+    "app/src/main/kotlin/ru/course/cityservices/CityApplication.kt": [
+      "app/src/main/kotlin/ru/course/cityservices/core/SystemNotifications.kt",
+      "app/src/main/kotlin/ru/course/cityservices/state/CityViewModel.kt",
+      "data/src/main/kotlin/ru/course/cityservices/data/CityData.kt",
+      "domain/src/main/kotlin/ru/course/cityservices/domain/CreateRequestUseCase.kt",
+      "domain/src/main/kotlin/ru/course/cityservices/domain/DomainModels.kt"
+    ],
+    "app/src/main/kotlin/ru/course/cityservices/CityServicesApp.kt": [
+      "app/src/main/kotlin/ru/course/cityservices/state/CityState.kt",
+      "app/src/main/kotlin/ru/course/cityservices/state/CityViewModel.kt",
+      "app/src/main/kotlin/ru/course/cityservices/ui/component/Components.kt",
+      "app/src/main/kotlin/ru/course/cityservices/ui/screen/AccountScreens.kt",
+      "app/src/main/kotlin/ru/course/cityservices/ui/screen/LoginScreen.kt",
+      "app/src/main/kotlin/ru/course/cityservices/ui/screen/RequestForm.kt",
+      "app/src/main/kotlin/ru/course/cityservices/ui/screen/RequestsScreen.kt",
+      "app/src/main/kotlin/ru/course/cityservices/ui/screen/ServicesScreen.kt"
+    ],
+    "app/src/main/kotlin/ru/course/cityservices/MainActivity.kt": [
+      "app/src/main/kotlin/ru/course/cityservices/core/SystemNotifications.kt",
+      "app/src/main/kotlin/ru/course/cityservices/state/CityViewModel.kt",
+      "app/src/main/kotlin/ru/course/cityservices/ui/theme/Theme.kt"
+    ],
+    "app/src/main/kotlin/ru/course/cityservices/analytic/AnalyticsTracker.kt": [],
+    "app/src/main/kotlin/ru/course/cityservices/core/SystemNotifications.kt": [
+      "domain/src/main/kotlin/ru/course/cityservices/domain/DomainModels.kt",
+      "domain/src/main/kotlin/ru/course/cityservices/domain/Ports.kt"
+    ],
+    "app/src/main/kotlin/ru/course/cityservices/state/CityState.kt": [
+      "domain/src/main/kotlin/ru/course/cityservices/domain/DomainModels.kt",
+      "domain/src/main/kotlin/ru/course/cityservices/domain/RequestValidator.kt"
+    ],
+    "app/src/main/kotlin/ru/course/cityservices/state/CityViewModel.kt": [
+      "app/src/main/kotlin/ru/course/cityservices/analytic/AnalyticsTracker.kt",
+      "domain/src/main/kotlin/ru/course/cityservices/domain/CreateRequestUseCase.kt",
+      "domain/src/main/kotlin/ru/course/cityservices/domain/DomainModels.kt",
+      "domain/src/main/kotlin/ru/course/cityservices/domain/Ports.kt"
+    ],
+    "app/src/main/kotlin/ru/course/cityservices/ui/component/Cityscape.kt": [],
+    "app/src/main/kotlin/ru/course/cityservices/ui/component/Components.kt": [
+      "app/src/main/kotlin/ru/course/cityservices/state/CityState.kt",
+      "app/src/main/kotlin/ru/course/cityservices/ui/theme/Theme.kt",
+      "domain/src/main/kotlin/ru/course/cityservices/domain/DomainModels.kt"
+    ],
+    "app/src/main/kotlin/ru/course/cityservices/ui/screen/AccountScreens.kt": [
+      "app/src/main/kotlin/ru/course/cityservices/state/CityState.kt",
+      "app/src/main/kotlin/ru/course/cityservices/ui/component/Components.kt",
+      "app/src/main/kotlin/ru/course/cityservices/util/TimeFormat.kt",
+      "domain/src/main/kotlin/ru/course/cityservices/domain/DomainModels.kt"
+    ],
+    "app/src/main/kotlin/ru/course/cityservices/ui/screen/LoginScreen.kt": [
+      "app/src/main/kotlin/ru/course/cityservices/ui/component/Cityscape.kt",
+      "app/src/main/kotlin/ru/course/cityservices/ui/component/Components.kt",
+      "app/src/main/kotlin/ru/course/cityservices/ui/theme/Theme.kt"
+    ],
+    "app/src/main/kotlin/ru/course/cityservices/ui/screen/RequestForm.kt": [
+      "app/src/main/kotlin/ru/course/cityservices/state/CityState.kt",
+      "app/src/main/kotlin/ru/course/cityservices/ui/component/Components.kt",
+      "domain/src/main/kotlin/ru/course/cityservices/domain/DomainModels.kt",
+      "domain/src/main/kotlin/ru/course/cityservices/domain/RequestValidator.kt"
+    ],
+    "app/src/main/kotlin/ru/course/cityservices/ui/screen/RequestsScreen.kt": [
+      "app/src/main/kotlin/ru/course/cityservices/state/CityState.kt",
+      "app/src/main/kotlin/ru/course/cityservices/ui/component/Components.kt",
+      "domain/src/main/kotlin/ru/course/cityservices/domain/DomainModels.kt"
+    ],
+    "app/src/main/kotlin/ru/course/cityservices/ui/screen/ServicesScreen.kt": [
+      "app/src/main/kotlin/ru/course/cityservices/state/CityState.kt",
+      "app/src/main/kotlin/ru/course/cityservices/ui/component/Cityscape.kt",
+      "app/src/main/kotlin/ru/course/cityservices/ui/component/Components.kt",
+      "app/src/main/kotlin/ru/course/cityservices/ui/theme/Theme.kt"
+    ],
+    "app/src/main/kotlin/ru/course/cityservices/ui/theme/Theme.kt": [],
+    "app/src/main/kotlin/ru/course/cityservices/util/TimeFormat.kt": [],
+    "data/src/main/kotlin/ru/course/cityservices/data/CatalogRepository.kt": [
+      "data/src/main/kotlin/ru/course/cityservices/data/remote/CityApi.kt",
+      "domain/src/main/kotlin/ru/course/cityservices/domain/DomainModels.kt",
+      "domain/src/main/kotlin/ru/course/cityservices/domain/Ports.kt"
+    ],
+    "data/src/main/kotlin/ru/course/cityservices/data/CityData.kt": [
+      "data/src/main/kotlin/ru/course/cityservices/data/local/CityDatabase.kt",
+      "data/src/main/kotlin/ru/course/cityservices/data/local/SessionStore.kt",
+      "data/src/main/kotlin/ru/course/cityservices/data/remote/FakeApi.kt",
+      "domain/src/main/kotlin/ru/course/cityservices/domain/Ports.kt"
+    ],
+    "data/src/main/kotlin/ru/course/cityservices/data/DemoData.kt": [
+      "data/src/main/kotlin/ru/course/cityservices/data/local/CityDatabase.kt",
+      "data/src/main/kotlin/ru/course/cityservices/data/local/Rows.kt",
+      "domain/src/main/kotlin/ru/course/cityservices/domain/DomainModels.kt"
+    ],
+    "data/src/main/kotlin/ru/course/cityservices/data/LegacyImporter.kt": [
+      "data/src/main/kotlin/ru/course/cityservices/data/local/CityDatabase.kt",
+      "data/src/main/kotlin/ru/course/cityservices/data/local/Rows.kt",
+      "domain/src/main/kotlin/ru/course/cityservices/domain/DomainModels.kt",
+      "domain/src/main/kotlin/ru/course/cityservices/domain/Ports.kt",
+      "domain/src/main/kotlin/ru/course/cityservices/domain/RequestValidator.kt"
+    ],
+    "data/src/main/kotlin/ru/course/cityservices/data/Mappers.kt": [
+      "data/src/main/kotlin/ru/course/cityservices/data/local/Rows.kt",
+      "data/src/main/kotlin/ru/course/cityservices/data/remote/CityApi.kt",
+      "domain/src/main/kotlin/ru/course/cityservices/domain/DomainModels.kt"
+    ],
+    "data/src/main/kotlin/ru/course/cityservices/data/RequestRepository.kt": [
+      "data/src/main/kotlin/ru/course/cityservices/data/local/CityDatabase.kt",
+      "data/src/main/kotlin/ru/course/cityservices/data/local/Rows.kt",
+      "data/src/main/kotlin/ru/course/cityservices/data/remote/CityApi.kt",
+      "domain/src/main/kotlin/ru/course/cityservices/domain/DomainModels.kt",
+      "domain/src/main/kotlin/ru/course/cityservices/domain/Ports.kt"
+    ],
+    "data/src/main/kotlin/ru/course/cityservices/data/RoomLedger.kt": [
+      "data/src/main/kotlin/ru/course/cityservices/data/local/CityDatabase.kt",
+      "data/src/main/kotlin/ru/course/cityservices/data/local/Rows.kt",
+      "data/src/main/kotlin/ru/course/cityservices/data/remote/CityApi.kt",
+      "domain/src/main/kotlin/ru/course/cityservices/domain/DomainModels.kt"
+    ],
+    "data/src/main/kotlin/ru/course/cityservices/data/SessionRepository.kt": [
+      "data/src/main/kotlin/ru/course/cityservices/data/local/SessionStore.kt",
+      "data/src/main/kotlin/ru/course/cityservices/data/remote/CityApi.kt",
+      "domain/src/main/kotlin/ru/course/cityservices/domain/DomainModels.kt",
+      "domain/src/main/kotlin/ru/course/cityservices/domain/Ports.kt"
+    ],
+    "data/src/main/kotlin/ru/course/cityservices/data/local/CityDatabase.kt": [],
+    "data/src/main/kotlin/ru/course/cityservices/data/local/RequestDao.kt": [],
+    "data/src/main/kotlin/ru/course/cityservices/data/local/Rows.kt": [],
+    "data/src/main/kotlin/ru/course/cityservices/data/local/SessionStore.kt": [
+      "domain/src/main/kotlin/ru/course/cityservices/domain/DomainModels.kt"
+    ],
+    "data/src/main/kotlin/ru/course/cityservices/data/remote/CityApi.kt": [],
+    "data/src/main/kotlin/ru/course/cityservices/data/remote/FakeApi.kt": [],
+    "domain/src/main/kotlin/ru/course/cityservices/domain/CreateRequestUseCase.kt": [],
+    "domain/src/main/kotlin/ru/course/cityservices/domain/DomainModels.kt": [],
+    "domain/src/main/kotlin/ru/course/cityservices/domain/Ports.kt": [],
+    "domain/src/main/kotlin/ru/course/cityservices/domain/RequestValidator.kt": []
+  },
+  "peers": {
+    "app/src/main/kotlin/ru/course/cityservices/CityApplication.kt": [],
+    "app/src/main/kotlin/ru/course/cityservices/CityServicesApp.kt": [],
+    "app/src/main/kotlin/ru/course/cityservices/MainActivity.kt": [
+      "app/src/main/kotlin/ru/course/cityservices/CityApplication.kt",
+      "app/src/main/kotlin/ru/course/cityservices/CityServicesApp.kt"
+    ],
+    "app/src/main/kotlin/ru/course/cityservices/analytic/AnalyticsTracker.kt": [],
+    "app/src/main/kotlin/ru/course/cityservices/core/SystemNotifications.kt": [],
+    "app/src/main/kotlin/ru/course/cityservices/state/CityState.kt": [],
+    "app/src/main/kotlin/ru/course/cityservices/state/CityViewModel.kt": [
+      "app/src/main/kotlin/ru/course/cityservices/state/CityState.kt"
+    ],
+    "app/src/main/kotlin/ru/course/cityservices/ui/component/Cityscape.kt": [],
+    "app/src/main/kotlin/ru/course/cityservices/ui/component/Components.kt": [],
+    "app/src/main/kotlin/ru/course/cityservices/ui/screen/AccountScreens.kt": [],
+    "app/src/main/kotlin/ru/course/cityservices/ui/screen/LoginScreen.kt": [],
+    "app/src/main/kotlin/ru/course/cityservices/ui/screen/RequestForm.kt": [],
+    "app/src/main/kotlin/ru/course/cityservices/ui/screen/RequestsScreen.kt": [],
+    "app/src/main/kotlin/ru/course/cityservices/ui/screen/ServicesScreen.kt": [],
+    "app/src/main/kotlin/ru/course/cityservices/ui/theme/Theme.kt": [],
+    "app/src/main/kotlin/ru/course/cityservices/util/TimeFormat.kt": [],
+    "data/src/main/kotlin/ru/course/cityservices/data/CatalogRepository.kt": [],
+    "data/src/main/kotlin/ru/course/cityservices/data/CityData.kt": [
+      "data/src/main/kotlin/ru/course/cityservices/data/CatalogRepository.kt",
+      "data/src/main/kotlin/ru/course/cityservices/data/DemoData.kt",
+      "data/src/main/kotlin/ru/course/cityservices/data/LegacyImporter.kt",
+      "data/src/main/kotlin/ru/course/cityservices/data/RequestRepository.kt",
+      "data/src/main/kotlin/ru/course/cityservices/data/RoomLedger.kt",
+      "data/src/main/kotlin/ru/course/cityservices/data/SessionRepository.kt"
+    ],
+    "data/src/main/kotlin/ru/course/cityservices/data/DemoData.kt": [],
+    "data/src/main/kotlin/ru/course/cityservices/data/LegacyImporter.kt": [
+      "data/src/main/kotlin/ru/course/cityservices/data/Mappers.kt"
+    ],
+    "data/src/main/kotlin/ru/course/cityservices/data/Mappers.kt": [],
+    "data/src/main/kotlin/ru/course/cityservices/data/RequestRepository.kt": [
+      "data/src/main/kotlin/ru/course/cityservices/data/Mappers.kt"
+    ],
+    "data/src/main/kotlin/ru/course/cityservices/data/RoomLedger.kt": [
+      "data/src/main/kotlin/ru/course/cityservices/data/Mappers.kt"
+    ],
+    "data/src/main/kotlin/ru/course/cityservices/data/SessionRepository.kt": [],
+    "data/src/main/kotlin/ru/course/cityservices/data/local/CityDatabase.kt": [
+      "data/src/main/kotlin/ru/course/cityservices/data/local/RequestDao.kt",
+      "data/src/main/kotlin/ru/course/cityservices/data/local/Rows.kt"
+    ],
+    "data/src/main/kotlin/ru/course/cityservices/data/local/RequestDao.kt": [
+      "data/src/main/kotlin/ru/course/cityservices/data/local/Rows.kt"
+    ],
+    "data/src/main/kotlin/ru/course/cityservices/data/local/Rows.kt": [],
+    "data/src/main/kotlin/ru/course/cityservices/data/local/SessionStore.kt": [],
+    "data/src/main/kotlin/ru/course/cityservices/data/remote/CityApi.kt": [],
+    "data/src/main/kotlin/ru/course/cityservices/data/remote/FakeApi.kt": [
+      "data/src/main/kotlin/ru/course/cityservices/data/remote/CityApi.kt"
+    ],
+    "domain/src/main/kotlin/ru/course/cityservices/domain/CreateRequestUseCase.kt": [
+      "domain/src/main/kotlin/ru/course/cityservices/domain/DomainModels.kt",
+      "domain/src/main/kotlin/ru/course/cityservices/domain/Ports.kt",
+      "domain/src/main/kotlin/ru/course/cityservices/domain/RequestValidator.kt"
+    ],
+    "domain/src/main/kotlin/ru/course/cityservices/domain/DomainModels.kt": [],
+    "domain/src/main/kotlin/ru/course/cityservices/domain/Ports.kt": [
+      "domain/src/main/kotlin/ru/course/cityservices/domain/DomainModels.kt"
+    ],
+    "domain/src/main/kotlin/ru/course/cityservices/domain/RequestValidator.kt": []
+  },
+  "unresolved": [],
+  "ref": null,
+  "metrics": {
+    "imports": {
+      "vertices": 34,
+      "edges": 77,
+      "cycles": [],
+      "incoming": {
+        "app/src/main/kotlin/ru/course/cityservices/CityApplication.kt": 0,
+        "app/src/main/kotlin/ru/course/cityservices/CityServicesApp.kt": 0,
+        "app/src/main/kotlin/ru/course/cityservices/MainActivity.kt": 0,
+        "app/src/main/kotlin/ru/course/cityservices/analytic/AnalyticsTracker.kt": 1,
+        "app/src/main/kotlin/ru/course/cityservices/core/SystemNotifications.kt": 2,
+        "app/src/main/kotlin/ru/course/cityservices/state/CityState.kt": 6,
+        "app/src/main/kotlin/ru/course/cityservices/state/CityViewModel.kt": 3,
+        "app/src/main/kotlin/ru/course/cityservices/ui/component/Cityscape.kt": 2,
+        "app/src/main/kotlin/ru/course/cityservices/ui/component/Components.kt": 6,
+        "app/src/main/kotlin/ru/course/cityservices/ui/screen/AccountScreens.kt": 1,
+        "app/src/main/kotlin/ru/course/cityservices/ui/screen/LoginScreen.kt": 1,
+        "app/src/main/kotlin/ru/course/cityservices/ui/screen/RequestForm.kt": 1,
+        "app/src/main/kotlin/ru/course/cityservices/ui/screen/RequestsScreen.kt": 1,
+        "app/src/main/kotlin/ru/course/cityservices/ui/screen/ServicesScreen.kt": 1,
+        "app/src/main/kotlin/ru/course/cityservices/ui/theme/Theme.kt": 4,
+        "app/src/main/kotlin/ru/course/cityservices/util/TimeFormat.kt": 1,
+        "data/src/main/kotlin/ru/course/cityservices/data/CatalogRepository.kt": 0,
+        "data/src/main/kotlin/ru/course/cityservices/data/CityData.kt": 1,
+        "data/src/main/kotlin/ru/course/cityservices/data/DemoData.kt": 0,
+        "data/src/main/kotlin/ru/course/cityservices/data/LegacyImporter.kt": 0,
+        "data/src/main/kotlin/ru/course/cityservices/data/Mappers.kt": 0,
+        "data/src/main/kotlin/ru/course/cityservices/data/RequestRepository.kt": 0,
+        "data/src/main/kotlin/ru/course/cityservices/data/RoomLedger.kt": 0,
+        "data/src/main/kotlin/ru/course/cityservices/data/SessionRepository.kt": 0,
+        "data/src/main/kotlin/ru/course/cityservices/data/local/CityDatabase.kt": 5,
+        "data/src/main/kotlin/ru/course/cityservices/data/local/RequestDao.kt": 0,
+        "data/src/main/kotlin/ru/course/cityservices/data/local/Rows.kt": 5,
+        "data/src/main/kotlin/ru/course/cityservices/data/local/SessionStore.kt": 2,
+        "data/src/main/kotlin/ru/course/cityservices/data/remote/CityApi.kt": 5,
+        "data/src/main/kotlin/ru/course/cityservices/data/remote/FakeApi.kt": 1,
+        "domain/src/main/kotlin/ru/course/cityservices/domain/CreateRequestUseCase.kt": 2,
+        "domain/src/main/kotlin/ru/course/cityservices/domain/DomainModels.kt": 16,
+        "domain/src/main/kotlin/ru/course/cityservices/domain/Ports.kt": 7,
+        "domain/src/main/kotlin/ru/course/cityservices/domain/RequestValidator.kt": 3
+      },
+      "outgoing": {
+        "app/src/main/kotlin/ru/course/cityservices/CityApplication.kt": 5,
+        "app/src/main/kotlin/ru/course/cityservices/CityServicesApp.kt": 8,
+        "app/src/main/kotlin/ru/course/cityservices/MainActivity.kt": 3,
+        "app/src/main/kotlin/ru/course/cityservices/analytic/AnalyticsTracker.kt": 0,
+        "app/src/main/kotlin/ru/course/cityservices/core/SystemNotifications.kt": 2,
+        "app/src/main/kotlin/ru/course/cityservices/state/CityState.kt": 2,
+        "app/src/main/kotlin/ru/course/cityservices/state/CityViewModel.kt": 4,
+        "app/src/main/kotlin/ru/course/cityservices/ui/component/Cityscape.kt": 0,
+        "app/src/main/kotlin/ru/course/cityservices/ui/component/Components.kt": 3,
+        "app/src/main/kotlin/ru/course/cityservices/ui/screen/AccountScreens.kt": 4,
+        "app/src/main/kotlin/ru/course/cityservices/ui/screen/LoginScreen.kt": 3,
+        "app/src/main/kotlin/ru/course/cityservices/ui/screen/RequestForm.kt": 4,
+        "app/src/main/kotlin/ru/course/cityservices/ui/screen/RequestsScreen.kt": 3,
+        "app/src/main/kotlin/ru/course/cityservices/ui/screen/ServicesScreen.kt": 4,
+        "app/src/main/kotlin/ru/course/cityservices/ui/theme/Theme.kt": 0,
+        "app/src/main/kotlin/ru/course/cityservices/util/TimeFormat.kt": 0,
+        "data/src/main/kotlin/ru/course/cityservices/data/CatalogRepository.kt": 3,
+        "data/src/main/kotlin/ru/course/cityservices/data/CityData.kt": 4,
+        "data/src/main/kotlin/ru/course/cityservices/data/DemoData.kt": 3,
+        "data/src/main/kotlin/ru/course/cityservices/data/LegacyImporter.kt": 5,
+        "data/src/main/kotlin/ru/course/cityservices/data/Mappers.kt": 3,
+        "data/src/main/kotlin/ru/course/cityservices/data/RequestRepository.kt": 5,
+        "data/src/main/kotlin/ru/course/cityservices/data/RoomLedger.kt": 4,
+        "data/src/main/kotlin/ru/course/cityservices/data/SessionRepository.kt": 4,
+        "data/src/main/kotlin/ru/course/cityservices/data/local/CityDatabase.kt": 0,
+        "data/src/main/kotlin/ru/course/cityservices/data/local/RequestDao.kt": 0,
+        "data/src/main/kotlin/ru/course/cityservices/data/local/Rows.kt": 0,
+        "data/src/main/kotlin/ru/course/cityservices/data/local/SessionStore.kt": 1,
+        "data/src/main/kotlin/ru/course/cityservices/data/remote/CityApi.kt": 0,
+        "data/src/main/kotlin/ru/course/cityservices/data/remote/FakeApi.kt": 0,
+        "domain/src/main/kotlin/ru/course/cityservices/domain/CreateRequestUseCase.kt": 0,
+        "domain/src/main/kotlin/ru/course/cityservices/domain/DomainModels.kt": 0,
+        "domain/src/main/kotlin/ru/course/cityservices/domain/Ports.kt": 0,
+        "domain/src/main/kotlin/ru/course/cityservices/domain/RequestValidator.kt": 0
+      }
+    },
+    "modules": {
+      "vertices": 3,
+      "edges": 3,
+      "cycles": [],
+      "incoming": {
+        "app": 0,
+        "domain": 2,
+        "data": 1
+      },
+      "outgoing": {
+        "app": 2,
+        "domain": 0,
+        "data": 1
+      }
+    },
+    "withPeers": {
+      "vertices": 34,
+      "edges": 97,
+      "cycles": [],
+      "incoming": {
+        "app/src/main/kotlin/ru/course/cityservices/CityApplication.kt": 1,
+        "app/src/main/kotlin/ru/course/cityservices/CityServicesApp.kt": 1,
+        "app/src/main/kotlin/ru/course/cityservices/MainActivity.kt": 0,
+        "app/src/main/kotlin/ru/course/cityservices/analytic/AnalyticsTracker.kt": 1,
+        "app/src/main/kotlin/ru/course/cityservices/core/SystemNotifications.kt": 2,
+        "app/src/main/kotlin/ru/course/cityservices/state/CityState.kt": 7,
+        "app/src/main/kotlin/ru/course/cityservices/state/CityViewModel.kt": 3,
+        "app/src/main/kotlin/ru/course/cityservices/ui/component/Cityscape.kt": 2,
+        "app/src/main/kotlin/ru/course/cityservices/ui/component/Components.kt": 6,
+        "app/src/main/kotlin/ru/course/cityservices/ui/screen/AccountScreens.kt": 1,
+        "app/src/main/kotlin/ru/course/cityservices/ui/screen/LoginScreen.kt": 1,
+        "app/src/main/kotlin/ru/course/cityservices/ui/screen/RequestForm.kt": 1,
+        "app/src/main/kotlin/ru/course/cityservices/ui/screen/RequestsScreen.kt": 1,
+        "app/src/main/kotlin/ru/course/cityservices/ui/screen/ServicesScreen.kt": 1,
+        "app/src/main/kotlin/ru/course/cityservices/ui/theme/Theme.kt": 4,
+        "app/src/main/kotlin/ru/course/cityservices/util/TimeFormat.kt": 1,
+        "data/src/main/kotlin/ru/course/cityservices/data/CatalogRepository.kt": 1,
+        "data/src/main/kotlin/ru/course/cityservices/data/CityData.kt": 1,
+        "data/src/main/kotlin/ru/course/cityservices/data/DemoData.kt": 1,
+        "data/src/main/kotlin/ru/course/cityservices/data/LegacyImporter.kt": 1,
+        "data/src/main/kotlin/ru/course/cityservices/data/Mappers.kt": 3,
+        "data/src/main/kotlin/ru/course/cityservices/data/RequestRepository.kt": 1,
+        "data/src/main/kotlin/ru/course/cityservices/data/RoomLedger.kt": 1,
+        "data/src/main/kotlin/ru/course/cityservices/data/SessionRepository.kt": 1,
+        "data/src/main/kotlin/ru/course/cityservices/data/local/CityDatabase.kt": 5,
+        "data/src/main/kotlin/ru/course/cityservices/data/local/RequestDao.kt": 1,
+        "data/src/main/kotlin/ru/course/cityservices/data/local/Rows.kt": 7,
+        "data/src/main/kotlin/ru/course/cityservices/data/local/SessionStore.kt": 2,
+        "data/src/main/kotlin/ru/course/cityservices/data/remote/CityApi.kt": 6,
+        "data/src/main/kotlin/ru/course/cityservices/data/remote/FakeApi.kt": 1,
+        "domain/src/main/kotlin/ru/course/cityservices/domain/CreateRequestUseCase.kt": 2,
+        "domain/src/main/kotlin/ru/course/cityservices/domain/DomainModels.kt": 18,
+        "domain/src/main/kotlin/ru/course/cityservices/domain/Ports.kt": 8,
+        "domain/src/main/kotlin/ru/course/cityservices/domain/RequestValidator.kt": 4
+      },
+      "outgoing": {
+        "app/src/main/kotlin/ru/course/cityservices/CityApplication.kt": 5,
+        "app/src/main/kotlin/ru/course/cityservices/CityServicesApp.kt": 8,
+        "app/src/main/kotlin/ru/course/cityservices/MainActivity.kt": 5,
+        "app/src/main/kotlin/ru/course/cityservices/analytic/AnalyticsTracker.kt": 0,
+        "app/src/main/kotlin/ru/course/cityservices/core/SystemNotifications.kt": 2,
+        "app/src/main/kotlin/ru/course/cityservices/state/CityState.kt": 2,
+        "app/src/main/kotlin/ru/course/cityservices/state/CityViewModel.kt": 5,
+        "app/src/main/kotlin/ru/course/cityservices/ui/component/Cityscape.kt": 0,
+        "app/src/main/kotlin/ru/course/cityservices/ui/component/Components.kt": 3,
+        "app/src/main/kotlin/ru/course/cityservices/ui/screen/AccountScreens.kt": 4,
+        "app/src/main/kotlin/ru/course/cityservices/ui/screen/LoginScreen.kt": 3,
+        "app/src/main/kotlin/ru/course/cityservices/ui/screen/RequestForm.kt": 4,
+        "app/src/main/kotlin/ru/course/cityservices/ui/screen/RequestsScreen.kt": 3,
+        "app/src/main/kotlin/ru/course/cityservices/ui/screen/ServicesScreen.kt": 4,
+        "app/src/main/kotlin/ru/course/cityservices/ui/theme/Theme.kt": 0,
+        "app/src/main/kotlin/ru/course/cityservices/util/TimeFormat.kt": 0,
+        "data/src/main/kotlin/ru/course/cityservices/data/CatalogRepository.kt": 3,
+        "data/src/main/kotlin/ru/course/cityservices/data/CityData.kt": 10,
+        "data/src/main/kotlin/ru/course/cityservices/data/DemoData.kt": 3,
+        "data/src/main/kotlin/ru/course/cityservices/data/LegacyImporter.kt": 6,
+        "data/src/main/kotlin/ru/course/cityservices/data/Mappers.kt": 3,
+        "data/src/main/kotlin/ru/course/cityservices/data/RequestRepository.kt": 6,
+        "data/src/main/kotlin/ru/course/cityservices/data/RoomLedger.kt": 5,
+        "data/src/main/kotlin/ru/course/cityservices/data/SessionRepository.kt": 4,
+        "data/src/main/kotlin/ru/course/cityservices/data/local/CityDatabase.kt": 2,
+        "data/src/main/kotlin/ru/course/cityservices/data/local/RequestDao.kt": 1,
+        "data/src/main/kotlin/ru/course/cityservices/data/local/Rows.kt": 0,
+        "data/src/main/kotlin/ru/course/cityservices/data/local/SessionStore.kt": 1,
+        "data/src/main/kotlin/ru/course/cityservices/data/remote/CityApi.kt": 0,
+        "data/src/main/kotlin/ru/course/cityservices/data/remote/FakeApi.kt": 1,
+        "domain/src/main/kotlin/ru/course/cityservices/domain/CreateRequestUseCase.kt": 3,
+        "domain/src/main/kotlin/ru/course/cityservices/domain/DomainModels.kt": 0,
+        "domain/src/main/kotlin/ru/course/cityservices/domain/Ports.kt": 1,
+        "domain/src/main/kotlin/ru/course/cityservices/domain/RequestValidator.kt": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,211 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="867" height="945" viewBox="0 0 867 945" font-family="Arial, sans-serif" font-size="14" fill="#162844">
+<title>Исходная версия Kotlin. Строка зависит от столбца</title>
+<rect width="867" height="945" fill="white"/>
+<text x="16" y="30" font-size="21" font-weight="bold">Исходная версия Kotlin</text>
+<text x="16" y="56">Строка зависит от столбца</text>
+<circle cx="235" cy="51" r="7" fill="#147260"/><text x="250" y="56">Внутренний импорт</text>
+<circle cx="428" cy="51" r="6" fill="white" stroke="#356192" stroke-width="2"/><text x="442" y="56">Ссылка внутри пакета без импорта</text>
+<text x="16" y="204">Файлов Kotlin</text>
+<text x="203" y="204" text-anchor="end" font-weight="bold">23</text>
+<text x="16" y="232">Рёбер импорта</text>
+<text x="203" y="232" text-anchor="end" font-weight="bold">38</text>
+<text x="16" y="260">Связей без import</text>
+<text x="203" y="260" text-anchor="end" font-weight="bold">4</text>
+<text x="16" y="288">Циклических групп</text>
+<text x="203" y="288" text-anchor="end" font-weight="bold">0</text>
+<text x="227" y="922" text-anchor="end">Входящие импорты</text>
+<text transform="translate(842 314) rotate(-90)">Исходящие импорты</text>
+<rect x="0" y="322" width="812" height="25" fill="#f2f6fa"/>
+<text x="227" y="339" text-anchor="end">app / CityServicesApp</text>
+<text transform="translate(254 314) rotate(-90)">app / CityServicesApp</text>
+<rect x="237" y="322" width="25" height="25" fill="#dee6eb"/>
+<text x="249.5" y="922" text-anchor="middle" >0</text>
+<text x="837" y="339" text-anchor="middle" >7</text>
+<text x="227" y="364" text-anchor="end">app / MainActivity</text>
+<text transform="translate(279 314) rotate(-90)">app / MainActivity</text>
+<rect x="262" y="347" width="25" height="25" fill="#dee6eb"/>
+<text x="274.5" y="922" text-anchor="middle" >0</text>
+<text x="837" y="364" text-anchor="middle" >2</text>
+<rect x="0" y="372" width="812" height="25" fill="#f2f6fa"/>
+<text x="227" y="389" text-anchor="end">app / AnalyticsTracker</text>
+<text transform="translate(304 314) rotate(-90)">app / AnalyticsTracker</text>
+<rect x="287" y="372" width="25" height="25" fill="#dee6eb"/>
+<text x="299.5" y="922" text-anchor="middle" >1</text>
+<text x="837" y="389" text-anchor="middle" >0</text>
+<text x="227" y="414" text-anchor="end">app / ServiceLocator</text>
+<text transform="translate(329 314) rotate(-90)">app / ServiceLocator</text>
+<rect x="312" y="397" width="25" height="25" fill="#dee6eb"/>
+<text x="324.5" y="922" text-anchor="middle" >6</text>
+<text x="837" y="414" text-anchor="middle" fill="#126757" font-weight="bold">8</text>
+<rect x="0" y="422" width="812" height="25" fill="#f2f6fa"/>
+<text x="227" y="439" text-anchor="end">app / DomainModels</text>
+<text transform="translate(354 314) rotate(-90)">app / DomainModels</text>
+<rect x="337" y="422" width="25" height="25" fill="#dee6eb"/>
+<text x="349.5" y="922" text-anchor="middle" >2</text>
+<text x="837" y="439" text-anchor="middle" >0</text>
+<text x="227" y="464" text-anchor="end">app / RequestValidator</text>
+<text transform="translate(379 314) rotate(-90)">app / RequestValidator</text>
+<rect x="362" y="447" width="25" height="25" fill="#dee6eb"/>
+<text x="374.5" y="922" text-anchor="middle" >1</text>
+<text x="837" y="464" text-anchor="middle" >0</text>
+<rect x="0" y="472" width="812" height="25" fill="#f2f6fa"/>
+<text x="227" y="489" text-anchor="end">app / Models</text>
+<text transform="translate(404 314) rotate(-90)">app / Models</text>
+<rect x="387" y="472" width="25" height="25" fill="#dee6eb"/>
+<text x="399.5" y="922" text-anchor="middle" fill="#126757" font-weight="bold">10</text>
+<text x="837" y="489" text-anchor="middle" >0</text>
+<text x="227" y="514" text-anchor="end">app / CityApi</text>
+<text transform="translate(429 314) rotate(-90)">app / CityApi</text>
+<rect x="412" y="497" width="25" height="25" fill="#dee6eb"/>
+<text x="424.5" y="922" text-anchor="middle" >1</text>
+<text x="837" y="514" text-anchor="middle" >1</text>
+<rect x="0" y="522" width="812" height="25" fill="#f2f6fa"/>
+<text x="227" y="539" text-anchor="end">app / FakeApi</text>
+<text transform="translate(454 314) rotate(-90)">app / FakeApi</text>
+<rect x="437" y="522" width="25" height="25" fill="#dee6eb"/>
+<text x="449.5" y="922" text-anchor="middle" >1</text>
+<text x="837" y="539" text-anchor="middle" >1</text>
+<text x="227" y="564" text-anchor="end">app / AppState</text>
+<text transform="translate(479 314) rotate(-90)">app / AppState</text>
+<rect x="462" y="547" width="25" height="25" fill="#dee6eb"/>
+<text x="474.5" y="922" text-anchor="middle" >4</text>
+<text x="837" y="564" text-anchor="middle" >1</text>
+<rect x="0" y="572" width="812" height="25" fill="#f2f6fa"/>
+<text x="227" y="589" text-anchor="end">app / AppDatabase</text>
+<text transform="translate(504 314) rotate(-90)">app / AppDatabase</text>
+<rect x="487" y="572" width="25" height="25" fill="#dee6eb"/>
+<text x="499.5" y="922" text-anchor="middle" >1</text>
+<text x="837" y="589" text-anchor="middle" >1</text>
+<text x="227" y="614" text-anchor="end">app / InstantConverter</text>
+<text transform="translate(529 314) rotate(-90)">app / InstantConverter</text>
+<rect x="512" y="597" width="25" height="25" fill="#dee6eb"/>
+<text x="524.5" y="922" text-anchor="middle" >0</text>
+<text x="837" y="614" text-anchor="middle" >0</text>
+<rect x="0" y="622" width="812" height="25" fill="#f2f6fa"/>
+<text x="227" y="639" text-anchor="end">app / RequestDao</text>
+<text transform="translate(554 314) rotate(-90)">app / RequestDao</text>
+<rect x="537" y="622" width="25" height="25" fill="#dee6eb"/>
+<text x="549.5" y="922" text-anchor="middle" >0</text>
+<text x="837" y="639" text-anchor="middle" >1</text>
+<text x="227" y="664" text-anchor="end">app / SessionStore</text>
+<text transform="translate(579 314) rotate(-90)">app / SessionStore</text>
+<rect x="562" y="647" width="25" height="25" fill="#dee6eb"/>
+<text x="574.5" y="922" text-anchor="middle" >1</text>
+<text x="837" y="664" text-anchor="middle" >0</text>
+<rect x="0" y="672" width="812" height="25" fill="#f2f6fa"/>
+<text x="227" y="689" text-anchor="end">app / ServiceCard</text>
+<text transform="translate(604 314) rotate(-90)">app / ServiceCard</text>
+<rect x="587" y="672" width="25" height="25" fill="#dee6eb"/>
+<text x="599.5" y="922" text-anchor="middle" >1</text>
+<text x="837" y="689" text-anchor="middle" >1</text>
+<text x="227" y="714" text-anchor="end">app / StatusBadge</text>
+<text transform="translate(629 314) rotate(-90)">app / StatusBadge</text>
+<rect x="612" y="697" width="25" height="25" fill="#dee6eb"/>
+<text x="624.5" y="922" text-anchor="middle" >1</text>
+<text x="837" y="714" text-anchor="middle" >1</text>
+<rect x="0" y="722" width="812" height="25" fill="#f2f6fa"/>
+<text x="227" y="739" text-anchor="end">app / LoginScreen</text>
+<text transform="translate(654 314) rotate(-90)">app / LoginScreen</text>
+<rect x="637" y="722" width="25" height="25" fill="#dee6eb"/>
+<text x="649.5" y="922" text-anchor="middle" >1</text>
+<text x="837" y="739" text-anchor="middle" >1</text>
+<text x="227" y="764" text-anchor="end">app / NotificationsScreen</text>
+<text transform="translate(679 314) rotate(-90)">app / NotificationsScreen</text>
+<rect x="662" y="747" width="25" height="25" fill="#dee6eb"/>
+<text x="674.5" y="922" text-anchor="middle" >1</text>
+<text x="837" y="764" text-anchor="middle" >2</text>
+<rect x="0" y="772" width="812" height="25" fill="#f2f6fa"/>
+<text x="227" y="789" text-anchor="end">app / RequestsScreen</text>
+<text transform="translate(704 314) rotate(-90)">app / RequestsScreen</text>
+<rect x="687" y="772" width="25" height="25" fill="#dee6eb"/>
+<text x="699.5" y="922" text-anchor="middle" >1</text>
+<text x="837" y="789" text-anchor="middle" >5</text>
+<text x="227" y="814" text-anchor="end">app / ServiceDetailScreen</text>
+<text transform="translate(729 314) rotate(-90)">app / ServiceDetailScreen</text>
+<rect x="712" y="797" width="25" height="25" fill="#dee6eb"/>
+<text x="724.5" y="922" text-anchor="middle" >1</text>
+<text x="837" y="814" text-anchor="middle" >2</text>
+<rect x="0" y="822" width="812" height="25" fill="#f2f6fa"/>
+<text x="227" y="839" text-anchor="end">app / ServicesScreen</text>
+<text transform="translate(754 314) rotate(-90)">app / ServicesScreen</text>
+<rect x="737" y="822" width="25" height="25" fill="#dee6eb"/>
+<text x="749.5" y="922" text-anchor="middle" >1</text>
+<text x="837" y="839" text-anchor="middle" >4</text>
+<text x="227" y="864" text-anchor="end">app / Theme</text>
+<text transform="translate(779 314) rotate(-90)">app / Theme</text>
+<rect x="762" y="847" width="25" height="25" fill="#dee6eb"/>
+<text x="774.5" y="922" text-anchor="middle" >1</text>
+<text x="837" y="864" text-anchor="middle" >0</text>
+<rect x="0" y="872" width="812" height="25" fill="#f2f6fa"/>
+<text x="227" y="889" text-anchor="end">app / TimeFormat</text>
+<text transform="translate(804 314) rotate(-90)">app / TimeFormat</text>
+<rect x="787" y="872" width="25" height="25" fill="#dee6eb"/>
+<text x="799.5" y="922" text-anchor="middle" >2</text>
+<text x="837" y="889" text-anchor="middle" >0</text>
+<path d="M237 322v575M237 322h575" stroke="#cdd8df"/>
+<path d="M262 322v575M237 347h575" stroke="#cdd8df"/>
+<path d="M287 322v575M237 372h575" stroke="#cdd8df"/>
+<path d="M312 322v575M237 397h575" stroke="#cdd8df"/>
+<path d="M337 322v575M237 422h575" stroke="#cdd8df"/>
+<path d="M362 322v575M237 447h575" stroke="#cdd8df"/>
+<path d="M387 322v575M237 472h575" stroke="#cdd8df"/>
+<path d="M412 322v575M237 497h575" stroke="#cdd8df"/>
+<path d="M437 322v575M237 522h575" stroke="#cdd8df"/>
+<path d="M462 322v575M237 547h575" stroke="#cdd8df"/>
+<path d="M487 322v575M237 572h575" stroke="#cdd8df"/>
+<path d="M512 322v575M237 597h575" stroke="#cdd8df"/>
+<path d="M537 322v575M237 622h575" stroke="#cdd8df"/>
+<path d="M562 322v575M237 647h575" stroke="#cdd8df"/>
+<path d="M587 322v575M237 672h575" stroke="#cdd8df"/>
+<path d="M612 322v575M237 697h575" stroke="#cdd8df"/>
+<path d="M637 322v575M237 722h575" stroke="#cdd8df"/>
+<path d="M662 322v575M237 747h575" stroke="#cdd8df"/>
+<path d="M687 322v575M237 772h575" stroke="#cdd8df"/>
+<path d="M712 322v575M237 797h575" stroke="#cdd8df"/>
+<path d="M737 322v575M237 822h575" stroke="#cdd8df"/>
+<path d="M762 322v575M237 847h575" stroke="#cdd8df"/>
+<path d="M787 322v575M237 872h575" stroke="#cdd8df"/>
+<path d="M812 322v575M237 897h575" stroke="#cdd8df"/>
+<circle cx="324.5" cy="334.5" r="7" fill="#147260"><title>app/src/main/kotlin/ru/course/cityservices/CityServicesApp.kt → app/src/main/kotlin/ru/course/cityservices/core/ServiceLocator.kt</title></circle>
+<circle cx="474.5" cy="334.5" r="7" fill="#147260"><title>app/src/main/kotlin/ru/course/cityservices/CityServicesApp.kt → app/src/main/kotlin/ru/course/cityservices/state/AppState.kt</title></circle>
+<circle cx="649.5" cy="334.5" r="7" fill="#147260"><title>app/src/main/kotlin/ru/course/cityservices/CityServicesApp.kt → app/src/main/kotlin/ru/course/cityservices/ui/screen/LoginScreen.kt</title></circle>
+<circle cx="674.5" cy="334.5" r="7" fill="#147260"><title>app/src/main/kotlin/ru/course/cityservices/CityServicesApp.kt → app/src/main/kotlin/ru/course/cityservices/ui/screen/NotificationsScreen.kt</title></circle>
+<circle cx="699.5" cy="334.5" r="7" fill="#147260"><title>app/src/main/kotlin/ru/course/cityservices/CityServicesApp.kt → app/src/main/kotlin/ru/course/cityservices/ui/screen/RequestsScreen.kt</title></circle>
+<circle cx="724.5" cy="334.5" r="7" fill="#147260"><title>app/src/main/kotlin/ru/course/cityservices/CityServicesApp.kt → app/src/main/kotlin/ru/course/cityservices/ui/screen/ServiceDetailScreen.kt</title></circle>
+<circle cx="749.5" cy="334.5" r="7" fill="#147260"><title>app/src/main/kotlin/ru/course/cityservices/CityServicesApp.kt → app/src/main/kotlin/ru/course/cityservices/ui/screen/ServicesScreen.kt</title></circle>
+<circle cx="324.5" cy="359.5" r="7" fill="#147260"><title>app/src/main/kotlin/ru/course/cityservices/MainActivity.kt → app/src/main/kotlin/ru/course/cityservices/core/ServiceLocator.kt</title></circle>
+<circle cx="774.5" cy="359.5" r="7" fill="#147260"><title>app/src/main/kotlin/ru/course/cityservices/MainActivity.kt → app/src/main/kotlin/ru/course/cityservices/ui/theme/Theme.kt</title></circle>
+<circle cx="299.5" cy="409.5" r="7" fill="#147260"><title>app/src/main/kotlin/ru/course/cityservices/core/ServiceLocator.kt → app/src/main/kotlin/ru/course/cityservices/analytic/AnalyticsTracker.kt</title></circle>
+<circle cx="374.5" cy="409.5" r="7" fill="#147260"><title>app/src/main/kotlin/ru/course/cityservices/core/ServiceLocator.kt → app/src/main/kotlin/ru/course/cityservices/domain/RequestValidator.kt</title></circle>
+<circle cx="399.5" cy="409.5" r="7" fill="#147260"><title>app/src/main/kotlin/ru/course/cityservices/core/ServiceLocator.kt → app/src/main/kotlin/ru/course/cityservices/model/Models.kt</title></circle>
+<circle cx="424.5" cy="409.5" r="7" fill="#147260"><title>app/src/main/kotlin/ru/course/cityservices/core/ServiceLocator.kt → app/src/main/kotlin/ru/course/cityservices/network/CityApi.kt</title></circle>
+<circle cx="449.5" cy="409.5" r="7" fill="#147260"><title>app/src/main/kotlin/ru/course/cityservices/core/ServiceLocator.kt → app/src/main/kotlin/ru/course/cityservices/network/FakeApi.kt</title></circle>
+<circle cx="474.5" cy="409.5" r="7" fill="#147260"><title>app/src/main/kotlin/ru/course/cityservices/core/ServiceLocator.kt → app/src/main/kotlin/ru/course/cityservices/state/AppState.kt</title></circle>
+<circle cx="499.5" cy="409.5" r="7" fill="#147260"><title>app/src/main/kotlin/ru/course/cityservices/core/ServiceLocator.kt → app/src/main/kotlin/ru/course/cityservices/storage/AppDatabase.kt</title></circle>
+<circle cx="574.5" cy="409.5" r="7" fill="#147260"><title>app/src/main/kotlin/ru/course/cityservices/core/ServiceLocator.kt → app/src/main/kotlin/ru/course/cityservices/storage/SessionStore.kt</title></circle>
+<circle cx="399.5" cy="509.5" r="7" fill="#147260"><title>app/src/main/kotlin/ru/course/cityservices/network/CityApi.kt → app/src/main/kotlin/ru/course/cityservices/model/Models.kt</title></circle>
+<circle cx="399.5" cy="534.5" r="7" fill="#147260"><title>app/src/main/kotlin/ru/course/cityservices/network/FakeApi.kt → app/src/main/kotlin/ru/course/cityservices/model/Models.kt</title></circle>
+<circle cx="399.5" cy="559.5" r="7" fill="#147260"><title>app/src/main/kotlin/ru/course/cityservices/state/AppState.kt → app/src/main/kotlin/ru/course/cityservices/model/Models.kt</title></circle>
+<circle cx="399.5" cy="584.5" r="7" fill="#147260"><title>app/src/main/kotlin/ru/course/cityservices/storage/AppDatabase.kt → app/src/main/kotlin/ru/course/cityservices/model/Models.kt</title></circle>
+<circle cx="399.5" cy="634.5" r="7" fill="#147260"><title>app/src/main/kotlin/ru/course/cityservices/storage/RequestDao.kt → app/src/main/kotlin/ru/course/cityservices/model/Models.kt</title></circle>
+<circle cx="399.5" cy="684.5" r="7" fill="#147260"><title>app/src/main/kotlin/ru/course/cityservices/ui/component/ServiceCard.kt → app/src/main/kotlin/ru/course/cityservices/model/Models.kt</title></circle>
+<circle cx="349.5" cy="709.5" r="7" fill="#147260"><title>app/src/main/kotlin/ru/course/cityservices/ui/component/StatusBadge.kt → app/src/main/kotlin/ru/course/cityservices/domain/DomainModels.kt</title></circle>
+<circle cx="324.5" cy="734.5" r="7" fill="#147260"><title>app/src/main/kotlin/ru/course/cityservices/ui/screen/LoginScreen.kt → app/src/main/kotlin/ru/course/cityservices/core/ServiceLocator.kt</title></circle>
+<circle cx="474.5" cy="759.5" r="7" fill="#147260"><title>app/src/main/kotlin/ru/course/cityservices/ui/screen/NotificationsScreen.kt → app/src/main/kotlin/ru/course/cityservices/state/AppState.kt</title></circle>
+<circle cx="799.5" cy="759.5" r="7" fill="#147260"><title>app/src/main/kotlin/ru/course/cityservices/ui/screen/NotificationsScreen.kt → app/src/main/kotlin/ru/course/cityservices/util/TimeFormat.kt</title></circle>
+<circle cx="324.5" cy="784.5" r="7" fill="#147260"><title>app/src/main/kotlin/ru/course/cityservices/ui/screen/RequestsScreen.kt → app/src/main/kotlin/ru/course/cityservices/core/ServiceLocator.kt</title></circle>
+<circle cx="349.5" cy="784.5" r="7" fill="#147260"><title>app/src/main/kotlin/ru/course/cityservices/ui/screen/RequestsScreen.kt → app/src/main/kotlin/ru/course/cityservices/domain/DomainModels.kt</title></circle>
+<circle cx="399.5" cy="784.5" r="7" fill="#147260"><title>app/src/main/kotlin/ru/course/cityservices/ui/screen/RequestsScreen.kt → app/src/main/kotlin/ru/course/cityservices/model/Models.kt</title></circle>
+<circle cx="624.5" cy="784.5" r="7" fill="#147260"><title>app/src/main/kotlin/ru/course/cityservices/ui/screen/RequestsScreen.kt → app/src/main/kotlin/ru/course/cityservices/ui/component/StatusBadge.kt</title></circle>
+<circle cx="799.5" cy="784.5" r="7" fill="#147260"><title>app/src/main/kotlin/ru/course/cityservices/ui/screen/RequestsScreen.kt → app/src/main/kotlin/ru/course/cityservices/util/TimeFormat.kt</title></circle>
+<circle cx="324.5" cy="809.5" r="7" fill="#147260"><title>app/src/main/kotlin/ru/course/cityservices/ui/screen/ServiceDetailScreen.kt → app/src/main/kotlin/ru/course/cityservices/core/ServiceLocator.kt</title></circle>
+<circle cx="399.5" cy="809.5" r="7" fill="#147260"><title>app/src/main/kotlin/ru/course/cityservices/ui/screen/ServiceDetailScreen.kt → app/src/main/kotlin/ru/course/cityservices/model/Models.kt</title></circle>
+<circle cx="324.5" cy="834.5" r="7" fill="#147260"><title>app/src/main/kotlin/ru/course/cityservices/ui/screen/ServicesScreen.kt → app/src/main/kotlin/ru/course/cityservices/core/ServiceLocator.kt</title></circle>
+<circle cx="399.5" cy="834.5" r="7" fill="#147260"><title>app/src/main/kotlin/ru/course/cityservices/ui/screen/ServicesScreen.kt → app/src/main/kotlin/ru/course/cityservices/model/Models.kt</title></circle>
+<circle cx="474.5" cy="834.5" r="7" fill="#147260"><title>app/src/main/kotlin/ru/course/cityservices/ui/screen/ServicesScreen.kt → app/src/main/kotlin/ru/course/cityservices/state/AppState.kt</title></circle>
+<circle cx="599.5" cy="834.5" r="7" fill="#147260"><title>app/src/main/kotlin/ru/course/cityservices/ui/screen/ServicesScreen.kt → app/src/main/kotlin/ru/course/cityservices/ui/component/ServiceCard.kt</title></circle>
+<circle cx="249.5" cy="359.5" r="6" fill="white" stroke="#356192" stroke-width="2"><title>app/src/main/kotlin/ru/course/cityservices/MainActivity.kt → app/src/main/kotlin/ru/course/cityservices/CityServicesApp.kt</title></circle>
+<circle cx="424.5" cy="534.5" r="6" fill="white" stroke="#356192" stroke-width="2"><title>app/src/main/kotlin/ru/course/cityservices/network/FakeApi.kt → app/src/main/kotlin/ru/course/cityservices/network/CityApi.kt</title></circle>
+<circle cx="524.5" cy="584.5" r="6" fill="white" stroke="#356192" stroke-width="2"><title>app/src/main/kotlin/ru/course/cityservices/storage/AppDatabase.kt → app/src/main/kotlin/ru/course/cityservices/storage/InstantConverter.kt</title></circle>
+<circle cx="549.5" cy="584.5" r="6" fill="white" stroke="#356192" stroke-width="2"><title>app/src/main/kotlin/ru/course/cityservices/storage/AppDatabase.kt → app/src/main/kotlin/ru/course/cityservices/storage/RequestDao.kt</title></circle>
+</svg>

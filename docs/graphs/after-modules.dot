@@ -1,0 +1,10 @@
+digraph {
+  rankdir=LR;
+  node [shape=box];
+  "app" [label=":app"];
+  "app" -> "data";
+  "app" -> "domain";
+  "domain" [label=":domain"];
+  "data" [label=":data"];
+  "data" -> "domain";
+}
