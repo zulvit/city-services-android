@@ -115,3 +115,8 @@ com_crashlytics_export_strings.xml
 crashlytics.properties
 crashlytics-build.properties
 fabric.properties
+
+/tmp/
+/output/
+/.idea/
+/docs/defense.md
