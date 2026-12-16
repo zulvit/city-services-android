@@ -1,0 +1,11 @@
+[
+  {
+    "id": "c1ff66c0-baaf-4e56-a766-6442a870abb5",
+    "account": "student@example.org",
+    "serviceId": 9,
+    "address": "ул. Лесная, д. 8",
+    "comment": "У второго подъезда скопились ветки после обрезки деревьев.",
+    "createdAt": 1764586800000,
+    "status": "Принята"
+  }
+]

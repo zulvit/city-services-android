@@ -1,0 +1,47 @@
+﻿Модуль;Среда;Класс;Тест;Результат;Время, с
+app;Android;CityJourneyTest;offlineRetryAndProfileIsolation;PASS;16.481
+app;Android;CityJourneyTest;validationRecreationSubmissionAndReadReceipt;PASS;5.68
+app;Android;CityJourneyTest;loginErrorsAndFilteredSearch;PASS;5.869
+app;JVM;AnalyticsTrackerTest;historyIsBoundedAndSnapshotsAreIndependent;PASS;0.036
+app;JVM;AnalyticsTrackerTest;recordsAnEventWithoutAndroidLog;PASS;0.0
+app;JVM;PresentationTest;checkedFormClearsErrorsIndependentlyAndRetainsKey;PASS;0.011
+app;JVM;PresentationTest;localAndConfirmedNumbersReferToTheSameRequest;PASS;0.033
+app;JVM;PresentationTest;searchMatchesWordsAcrossFieldsWithoutCaseOrYoDistinction;PASS;0.006
+app;JVM;TimeFormatTest;минуты назад;PASS;0.008
+app;JVM;TimeFormatTest;ровно сутки - вчера;PASS;0.0
+app;JVM;TimeFormatTest;несколько дней назад;PASS;0.001
+app;JVM;TimeFormatTest;часы назад;PASS;0.001
+app;JVM;TimeFormatTest;меньше минуты - только что;PASS;0.0
+data;Android;LegacyImporterTest;conflictingRowsRollBackClientAndSimulator;PASS;0.158
+data;Android;LegacyImporterTest;repeatedImportDoesNotResetAdvancedStatus;PASS;0.202
+data;Android;LegacyImporterTest;anotherOwnerInvalidStatusAndCorruptFileAreRejected;PASS;0.003
+data;Android;MigrationTest;existingRoomRowsSurviveMigrationAndDatabaseReopen;PASS;0.486
+data;Android;RequestRepositoryTest;lostResponseAndRetryUseTheSameServerNumber;PASS;0.506
+data;Android;RequestRepositoryTest;interruptedSendingCanResumeOnNextSession;PASS;0.631
+data;Android;RequestRepositoryTest;blockedNotificationDoesNotBreakLocalSave;PASS;0.256
+data;Android;RequestRepositoryTest;refreshRetriesOfflineRowThenAdvancesWithoutDuplicatingFinalEvent;PASS;1.561
+data;Android;RequestRepositoryTest;wrongOwnerCannotSeeReadOrRetryRequest;PASS;0.254
+data;Android;RequestRepositoryTest;concurrentReplayCreatesOneRecordAndOneNotice;PASS;0.23
+data;Android;SessionRepositoryTest;invalidInputNeverOpensASession;PASS;0.358
+data;Android;SessionRepositoryTest;normalizedMailIdentifiesTheLocalProfile;PASS;0.081
+data;Android;SessionRepositoryTest;restoresNumericSessionFromTheOriginalApp;PASS;0.332
+data;JVM;FakeApiTest;demoCredentialsAreChecked;PASS;0.12
+data;JVM;FakeApiTest;fourSuccessfulRequestsAreIndependentOfOtherTests;PASS;0.003
+data;JVM;FakeApiTest;lostReplyCanBeReproducedOnTheFirstRequestAndRetried;PASS;0.003
+data;JVM;FakeApiTest;networkLossBeforeRegistrationDoesNotWriteToServer;PASS;0.002
+data;JVM;FakeApiTest;originalEightServicesAndBothExtensionsAreAvailableOffline;PASS;0.004
+data;JVM;MappersTest;staleSnapshotCannotUndoProgress;PASS;0.003
+data;JVM;MappersTest;roundTripAndConfirmationKeepLocalIdentity;PASS;0.0
+data;JVM;MappersTest;unexpectedAccountOrIdCannotReplaceTheOriginal;PASS;0.001
+data;JVM;MappersTest;unknownStatusOrSyncFailsExplicitly;PASS;0.001
+domain;JVM;CreateRequestUseCaseTest;invalidCommandNeverReachesStorage;PASS;0.12
+domain;JVM;CreateRequestUseCaseTest;normalizesFieldsAndUsesLocalTime;PASS;0.003
+domain;JVM;CreateRequestUseCaseTest;replayUsesTheSameKeyButSeparateCommandsGetDifferentKeys;PASS;0.002
+domain;JVM;RequestValidatorTest;validCommentAccepted;PASS;0.0
+domain;JVM;RequestValidatorTest;validationReportsBothErrors;PASS;0.0
+domain;JVM;RequestValidatorTest;lifecycleEndsWithDone;PASS;0.001
+domain;JVM;RequestValidatorTest;upperBoundsAreInclusive;PASS;0.0
+domain;JVM;RequestValidatorTest;blankCommentRejected;PASS;0.001
+domain;JVM;RequestValidatorTest;unknownStatusIsNotAccepted;PASS;0.0
+domain;JVM;RequestValidatorTest;shortCommentRejectedEvenWithWhitespace;PASS;0.001
+domain;JVM;RequestValidatorTest;blankAddressRejected;PASS;0.0
