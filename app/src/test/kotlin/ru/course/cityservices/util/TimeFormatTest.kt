@@ -1,3 +1,5 @@
+@file:OptIn(kotlin.time.ExperimentalTime::class)
+
 package ru.course.cityservices.util
 
 import org.junit.Assert.assertEquals
