@@ -1,23 +1,13 @@
 package ru.course.cityservices.analytic
 
-import android.util.Log
+/** Локальный счётчик действий. Ни параметров форм, ни идентификаторов пользователя. */
+class AnalyticsTracker(private val clock: () -> Long = System::currentTimeMillis) {
+    private val buffer = ArrayDeque<Pair<String, Long>>()
 
-// Аналитика пишется в android.util.Log, поэтому её невозможно
-// вызвать из JVM-теста (см. AnalyticsTrackerTest - он падает с «Method d in android.util.Log not mocked»)
-class AnalyticsTracker {
-
-    private val buffer = mutableListOf<Pair<String, Long>>()
-
-    fun track(event: String, params: Map<String, String> = emptyMap()) {
-        Log.d(TAG, "$event $params")
-
-        buffer += event to System.currentTimeMillis()
+    fun track(event: String) {
+        if (buffer.size == 50) buffer.removeFirst()
+        buffer.addLast(event to clock())
     }
 
     fun recentEvents(): List<Pair<String, Long>> = buffer.toList()
-
-    private companion object {
-
-        const val TAG = "CityAnalytics"
-    }
 }

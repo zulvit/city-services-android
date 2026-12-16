@@ -17,3 +17,4 @@ dependencyResolutionManagement {
 rootProject.name = "city-services"
 
 include(":app")
+include(":domain", ":data")

@@ -1,161 +1,132 @@
 package ru.course.cityservices.ui.screen
 
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.Button
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.grid.*
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ArrowForward
+import androidx.compose.material.icons.rounded.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.ViewModel
-import androidx.lifecycle.viewModelScope
-import kotlinx.coroutines.launch
-import ru.course.cityservices.core.ServiceLocator
-import ru.course.cityservices.model.ServiceResponse
-import ru.course.cityservices.state.AppState
-import ru.course.cityservices.ui.component.ServiceCard
-
-class ServicesViewModel : ViewModel() {
-
-    var services by mutableStateOf<List<ServiceResponse>>(value = emptyList())
-        private set
-
-    fun load() {
-        viewModelScope.launch {
-            ServiceLocator.loadServices()?.let { response -> services = response }
-        }
-    }
-}
+import androidx.compose.ui.unit.sp
+import ru.course.cityservices.state.CityState
+import ru.course.cityservices.state.Tab
+import ru.course.cityservices.state.matching
+import ru.course.cityservices.ui.component.*
+import ru.course.cityservices.ui.theme.Brand
+import ru.course.cityservices.ui.theme.Ink
 
 @Composable
-fun ServicesScreen(
-    onOpen: (ServiceResponse) -> Unit,
-    onRequests: () -> Unit,
-    onNotifications: () -> Unit,
-    onLogout: () -> Unit
-) {
-    var loading by remember { mutableStateOf(value = true) }
-
-    LaunchedEffect(Unit) {
-        loading = true
-        ServiceLocator.loadServices()
-        loading = false
+fun ServicesScreen(state: CityState, navigate: (Tab) -> Unit, open: (Long) -> Unit) {
+    var query by rememberSaveable { mutableStateOf("") }
+    var category by rememberSaveable { mutableStateOf("Все") }
+    val focus = LocalFocusManager.current
+    val categories = remember(state.services) { listOf("Все") + state.services.map { it.category }.distinct() }
+    val visible = remember(state.services, query, category) {
+        state.services.matching(query, category.takeUnless { it == "Все" })
     }
-
-    // Изменение любой из этих строк (имя, каталог, ошибки, уведомления) перерисовывает экран целиком
-    val services = AppState.services
-    val unread = AppState.notifications.count { item -> !item.isRead }
-
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(all = 20.dp)
+    val name = state.profile?.displayName.orEmpty().substringBefore(' ')
+    LazyVerticalGrid(
+        columns = GridCells.Adaptive(131.dp), modifier = Modifier.fillMaxSize().testTag("catalog"),
+        contentPadding = PaddingValues(start = 20.dp, end = 20.dp, bottom = 26.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Column(modifier = Modifier.weight(weight = 1f)) {
-                Text(
-                    text = "Здравствуйте, ${AppState.username}",
-                    style = MaterialTheme.typography.headlineSmall,
-                )
-                Text(
-                    text = "Каталог городских услуг",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            TextButton(onClick = onLogout) {
-                Text(text = "Выйти")
-            }
-        }
-
-        Spacer(modifier = Modifier.height(height = 12.dp))
-        Row {
-            Button(
-                modifier = Modifier.weight(weight = 1f),
-                onClick = onRequests,
-            ) {
-                Text(text = "Мои заявки")
-            }
-            Spacer(modifier = Modifier.width(width = 8.dp))
-            Button(
-                modifier = Modifier.weight(weight = 1f),
-                onClick = onNotifications,
-            ) {
-                Text(text = if (unread > 0) "Уведомления ($unread)" else "Уведомления")
-            }
-        }
-
-        AppState.lastError?.let { message ->
-            Spacer(modifier = Modifier.height(height = 8.dp))
-            Text(
-                text = message,
-                color = MaterialTheme.colorScheme.error,
-                style = MaterialTheme.typography.bodySmall,
-            )
-        }
-
-        Spacer(modifier = Modifier.height(height = 12.dp))
-
-        when {
-            loading -> {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .weight(weight = 1f),
-                    contentAlignment = Alignment.Center
-                ) {
-                    CircularProgressIndicator()
-                }
-            }
-
-            services.isEmpty() -> {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .weight(weight = 1f),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(text = "Каталог пуст. Проверьте соединение.")
-                }
-            }
-
-            else -> {
-                LazyColumn(modifier = Modifier.weight(weight = 1f)) {
-                    // Compose не понимает, какие элементы те же самые. Нужны ключи
-                    items(items = services) { service ->
-                        ServiceCard(
-                            modifier = Modifier.padding(vertical = 6.dp),
-                            service = service,
-                            onOpen = {
-                                // Аналитика вызывается прямо из клика в UI
-                                ServiceLocator.analytics.track(
-                                    event = "service_opened",
-                                    params = mapOf("id" to service.id.toString())
-                                )
-
-                                onOpen(service)
-                            },
-                        )
+        item(span = { GridItemSpan(maxLineSpan) }) {
+            Row(Modifier.fillMaxWidth().padding(top = 12.dp, bottom = 2.dp),
+                horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.weight(1f)) { BrandMark() }
+                IconButton({ navigate(Tab.NOTICES) }, Modifier.background(colors.surface, CircleShape)) {
+                    BadgedBox(badge = { if (state.unread > 0) Badge { Text(state.unread.toString()) } }) {
+                        Icon(Icons.Rounded.NotificationsNone, "Уведомления")
                     }
                 }
+            }
+        }
+        item(span = { GridItemSpan(maxLineSpan) }) {
+            Box(Modifier.fillMaxWidth().clip(CardShape)) {
+                Cityscape(Modifier.matchParentSize(), compact = true)
+                Column(Modifier.fillMaxWidth().heightIn(min = 150.dp).padding(horizontal = 20.dp, vertical = 17.dp),
+                    verticalArrangement = Arrangement.Center) {
+                    Text("Здравствуйте,", color = Ink, fontSize = 20.sp, lineHeight = 24.sp, fontWeight = FontWeight.Medium)
+                    Text("$name!", Modifier.fillMaxWidth(0.55f), color = Ink, fontSize = 26.sp,
+                        lineHeight = 32.sp, letterSpacing = (-0.65).sp, fontWeight = FontWeight.Bold,
+                        maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Spacer(Modifier.height(9.dp))
+                    Row(Modifier.clip(CircleShape).background(Color.White)
+                        .clickable { navigate(Tab.HISTORY) }.heightIn(min = 43.dp).padding(horizontal = 13.dp),
+                        verticalAlignment = Alignment.CenterVertically) {
+                        Text(if (state.active > 0) "Активные · ${state.active}" else "Мои заявки",
+                            color = Brand, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
+                        Spacer(Modifier.width(6.dp))
+                        Icon(Icons.AutoMirrored.Rounded.ArrowForward, null, Modifier.size(17.dp), Brand)
+                    }
+                }
+            }
+        }
+        item(span = { GridItemSpan(maxLineSpan) }) {
+            Column(Modifier.fillMaxWidth()) {
+                Text("Каталог услуг", Modifier.padding(top = 8.dp, bottom = 14.dp), fontSize = 25.sp,
+                    fontWeight = FontWeight.Bold, letterSpacing = (-0.5).sp)
+                BasicTextField(query, { query = it.take(100) },
+                    Modifier.fillMaxWidth().testTag("search").semantics { contentDescription = "Поиск услуг" },
+                    singleLine = true, textStyle = TextStyle(color = colors.onSurface, fontSize = 16.sp),
+                    cursorBrush = SolidColor(colors.primary),
+                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                    keyboardActions = KeyboardActions(onSearch = { focus.clearFocus() })
+                ) { field ->
+                    Row(Modifier.fillMaxWidth().background(colors.surface, FieldShape).heightIn(min = 52.dp)
+                        .padding(start = 16.dp, end = 5.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Icon(Icons.Rounded.Search, null, tint = colors.onSurfaceVariant)
+                        Spacer(Modifier.width(10.dp))
+                        Box(Modifier.weight(1f)) {
+                            if (query.isEmpty()) Text("Найти услугу", color = colors.onSurfaceVariant)
+                            field()
+                        }
+                        if (query.isNotEmpty()) IconButton({ query = "" }) {
+                            Icon(Icons.Rounded.Close, "Очистить поиск")
+                        }
+                    }
+                }
+            }
+        }
+        item(span = { GridItemSpan(maxLineSpan) }) {
+            Filters(categories, category, 0.dp) { category = it; focus.clearFocus() }
+        }
+        if (visible.isEmpty()) item(span = { GridItemSpan(maxLineSpan) }) {
+            EmptyPanel(Icons.Rounded.SearchOff, "Ничего не найдено", "Попробуйте другое название или категорию.",
+                "Сбросить фильтры") { query = ""; category = "Все"; focus.clearFocus() }
+        }
+        items(visible, key = { it.id }) { service ->
+            Panel(Modifier.heightIn(min = 145.dp)
+                .testTag("service-${service.id}"), { open(service.id) }) {
+                Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween) {
+                    ServiceIcon(service.id)
+                    Icon(Icons.Rounded.NorthEast, null, Modifier.size(19.dp), tint = colors.outline)
+                }
+                Spacer(Modifier.height(13.dp))
+                Text(service.title, fontSize = 16.sp, lineHeight = 20.sp, letterSpacing = (-0.3).sp,
+                    fontWeight = FontWeight.SemiBold)
+                Spacer(Modifier.height(4.dp))
+                Text(service.category, color = colors.onSurfaceVariant, fontSize = 13.sp, lineHeight = 16.sp)
             }
         }
     }

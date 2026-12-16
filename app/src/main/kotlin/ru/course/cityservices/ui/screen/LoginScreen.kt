@@ -1,143 +1,105 @@
 package ru.course.cityservices.ui.screen
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.Button
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.*
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.ViewModel
-import androidx.lifecycle.viewModelScope
-import androidx.lifecycle.viewmodel.compose.viewModel
-import kotlinx.coroutines.launch
-import ru.course.cityservices.core.ServiceLocator
-
-class LoginViewModel : ViewModel() {
-
-    fun login(username: String, password: String, onResult: (String?) -> Unit) {
-        viewModelScope.launch {
-            onResult(ServiceLocator.login(username = username, password = password))
-        }
-    }
-}
+import androidx.compose.ui.unit.sp
+import ru.course.cityservices.ui.component.*
+import ru.course.cityservices.ui.theme.Ink
 
 @Composable
-fun LoginScreen(onLoggedIn: () -> Unit) {
-    val viewModel: LoginViewModel = viewModel()
-
-    var username by remember { mutableStateOf(value = "") }
-    var password by remember { mutableStateOf(value = "") }
-    var error by remember { mutableStateOf<String?>(value = null) }
-    var loading by remember { mutableStateOf(value = false) }
-
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(all = 24.dp),
-        verticalArrangement = Arrangement.Center
-    ) {
-        Text(
-            text = "Городские услуги",
-            style = MaterialTheme.typography.headlineMedium
-        )
-        Text(
-            text = "Личный кабинет жителя",
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
-        Spacer(modifier = Modifier.height(height = 24.dp))
-        OutlinedTextField(
-            modifier = Modifier.fillMaxWidth(),
-            value = username,
-            onValueChange = { text -> username = text },
-            label = {
-                Text(text = "Имя пользователя")
-            },
-            singleLine = true
-        )
-        Spacer(modifier = Modifier.height(height = 8.dp))
-        OutlinedTextField(
-            modifier = Modifier.fillMaxWidth(),
-            value = password,
-            onValueChange = { text -> password = text },
-            label = {
-                Text(text = "Пароль")
-            },
-            visualTransformation = PasswordVisualTransformation(),
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-            singleLine = true
-        )
-        Spacer(modifier = Modifier.height(height = 16.dp))
-        Button(
-            modifier = Modifier.fillMaxWidth(),
-            onClick = {
-                if (username.isBlank() || password.isBlank()) {
-                    error = "Заполните имя пользователя и пароль"
-                } else {
-                    loading = true
-                    error = null
-
-                    viewModel.login(username = username, password = password) { result ->
-                        loading = false
-
-                        if (result == null) onLoggedIn() else error = result
+fun LoginScreen(error: String?, busy: Boolean, clear: () -> Unit, login: (String, String, Boolean) -> Unit) {
+    var local by rememberSaveable { mutableStateOf(false) }
+    var name by rememberSaveable(local) { mutableStateOf("") }
+    var secret by remember(local) { mutableStateOf("") }
+    var visible by remember { mutableStateOf(false) }
+    val focus = LocalFocusManager.current
+    val submit = { focus.clearFocus(); login(name, secret, local) }
+    Column(Modifier.fillMaxSize().background(colors.surface).verticalScroll(rememberScrollState())) {
+        Box(Modifier.fillMaxWidth().heightIn(min = 195.dp).aspectRatio(1.86f)) {
+            Cityscape(Modifier.fillMaxSize())
+            Box(Modifier.padding(22.dp, 16.dp)) {
+                CompositionLocalProvider(LocalContentColor provides Ink) { BrandMark() }
+            }
+        }
+        Column(Modifier.padding(horizontal = 24.dp, vertical = 23.dp)) {
+            Text("Добро пожаловать", fontWeight = FontWeight.Bold, fontSize = 28.sp,
+                lineHeight = 33.sp, letterSpacing = (-0.7).sp)
+            Spacer(Modifier.height(18.dp))
+            Row(Modifier.fillMaxWidth().background(colors.surfaceVariant, FieldShape).padding(4.dp)) {
+                listOf("Учётная запись", "Локальный вход").forEachIndexed { index, text ->
+                    val selected = local == (index == 1)
+                    Box(Modifier.weight(1f)
+                        .then(if (selected) Modifier.background(colors.surface, RoundedCornerShape(12.dp)) else Modifier)
+                        .selectable(selected, role = Role.Tab) {
+                            if (!selected) {
+                                local = !local
+                                visible = false
+                                clear()
+                                focus.clearFocus()
+                            }
+                        }.heightIn(min = 46.dp).padding(3.dp), Alignment.Center) {
+                        Text(text, color = if (selected) colors.primary else colors.onSurfaceVariant,
+                            fontWeight = FontWeight.SemiBold, fontSize = 14.sp, textAlign = TextAlign.Center)
                     }
                 }
-            },
-            enabled = !loading,
-        ) {
-            if (loading) {
-                CircularProgressIndicator(
-                    modifier = Modifier.size(size = 18.dp),
-                    strokeWidth = 2.dp
-                )
-                Spacer(modifier = Modifier.width(width = 8.dp))
             }
-            Text(text = if (loading) "Выполняется вход…" else "Войти")
+            Spacer(Modifier.height(14.dp))
+            OutlinedTextField(name, { name = it.take(if (local) 80 else 64); clear() },
+                Modifier.fillMaxWidth().testTag("login"), label = { Text(if (local) "Ваше имя" else "Логин") },
+                leadingIcon = { Icon(Icons.Rounded.PersonOutline, null) }, singleLine = true,
+                shape = FieldShape, enabled = !busy, keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next))
+            Spacer(Modifier.height(10.dp))
+            OutlinedTextField(secret, { secret = it.take(254); clear() }, Modifier.fillMaxWidth().testTag("secret"),
+                label = { Text(if (local) "Электронная почта" else "Пароль") }, singleLine = true,
+                leadingIcon = { Icon(if (local) Icons.Rounded.AlternateEmail else Icons.Rounded.LockOpen, null) },
+                trailingIcon = {
+                    if (!local) IconButton(onClick = { visible = !visible }) {
+                        Icon(if (visible) Icons.Rounded.VisibilityOff else Icons.Rounded.Visibility,
+                            if (visible) "Скрыть пароль" else "Показать пароль")
+                    }
+                }, shape = FieldShape, enabled = !busy,
+                visualTransformation = if (local || visible) VisualTransformation.None else PasswordVisualTransformation(),
+                keyboardOptions = KeyboardOptions(keyboardType = if (local) KeyboardType.Email else KeyboardType.Password,
+                    imeAction = ImeAction.Done),
+                keyboardActions = KeyboardActions(onDone = { submit() }))
+            if (error != null) Text(error, Modifier.padding(top = 10.dp), color = colors.error)
+            Spacer(Modifier.height(20.dp))
+            ActionButton(if (local) "Открыть профиль" else "Войти", busy, submit)
+            if (!local) {
+                Spacer(Modifier.height(10.dp))
+                FilledTonalButton({ login("RUT", "RUT", false) }, Modifier.fillMaxWidth().heightIn(min = 51.dp),
+                    shape = FieldShape, enabled = !busy,
+                    colors = ButtonDefaults.filledTonalButtonColors(containerColor = colors.primaryContainer,
+                        contentColor = colors.onPrimaryContainer)) {
+                    Icon(Icons.Rounded.School, null, Modifier.size(20.dp))
+                    Spacer(Modifier.width(10.dp))
+                    Text("Войти в демопрофиль RUT", fontSize = 15.sp)
+                }
+            }
+            Text(if (local) "Почта разделяет профили на устройстве. Подтверждение личности не требуется."
+                else "Учебная версия. Обращения остаются на устройстве и не поступают в городские службы.",
+                Modifier.fillMaxWidth().padding(top = 18.dp), color = colors.onSurfaceVariant, fontSize = 13.sp,
+                lineHeight = 18.sp, textAlign = TextAlign.Center)
         }
-
-        error?.let { text ->
-            Spacer(modifier = Modifier.height(height = 8.dp))
-            Text(
-                text = text,
-                color = MaterialTheme.colorScheme.error,
-            )
-        }
-
-        Spacer(modifier = Modifier.height(height = 24.dp))
-        OutlinedButton(
-            modifier = Modifier.fillMaxWidth(),
-            onClick = {
-                username = "RUT"
-                password = "RUT"
-            },
-        ) {
-            Text(text = "Заполнить демо-доступ")
-        }
-        Spacer(modifier = Modifier.height(height = 8.dp))
-        Text(
-            text = "Демо-доступ: RUT / RUT",
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
     }
 }
